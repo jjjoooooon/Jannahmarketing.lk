@@ -2,7 +2,6 @@ import type { Lang } from './lang';
 import { withLang } from './lang';
 import { EMAIL, FACEBOOK } from './contact';
 import { FLAVOURS, SIZES, packImage, productName, type Flavour } from '../data/flavours';
-import { SIZE_PRICES } from '../data/prices';
 
 /** The address the site really opens on; without www it redirects here */
 export const SITE = 'https://www.jannahmarketing.lk';
@@ -11,7 +10,7 @@ export const pageUrl = (lang: Lang, path: string) => SITE + withLang(lang, path)
 /** Every address search engines should know about */
 export const PUBLIC_PATHS = ['/', ...FLAVOURS.map((f) => `/flavours/${f.id}`), '/distributors', '/about', '/contact'];
 /** Real pages, but not for search results */
-export const HIDDEN_PATHS = ['/checkout', '/privacy-policy', '/terms-of-service'];
+export const HIDDEN_PATHS = ['/privacy-policy', '/terms-of-service'];
 
 // ---- Facts for search engines (schema.org)
 const ORG = `${SITE}/#organization`;
@@ -37,21 +36,22 @@ export const organisation = {
   ],
 };
 
-export const productData = (f: Flavour, lang: Lang, description: string, homeName: string) => {
+// No prices on this site, so this is a page about a flavour: Google reports a Product without an offer as an error
+export const flavourData = (f: Flavour, lang: Lang, description: string, homeName: string) => {
   const url = pageUrl(lang, `/flavours/${f.id}`);
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Product',
+        '@type': 'WebPage',
         name: productName(f),
         description,
-        image: SIZES.map((s) => SITE + packImage(f, s).src),
-        brand: { '@type': 'Brand', name: 'Sunstar' },
-        manufacturer: { '@id': ORG },
-        category: 'Soft drink',
         url,
-        offers: SIZES.map((s) => ({ '@type': 'Offer', name: `${productName(f)} ${s}`, price: SIZE_PRICES[s], priceCurrency: 'LKR', availability: 'https://schema.org/InStock', url })),
+        inLanguage: lang,
+        image: SIZES.map((s) => SITE + packImage(f, s).src),
+        about: { '@type': 'Brand', name: 'Sunstar' },
+        publisher: { '@id': ORG },
+        isPartOf: { '@id': `${SITE}/#website` },
       },
       {
         '@type': 'BreadcrumbList',

@@ -26,7 +26,6 @@ const Contact = lazyPage('/contact', () => import('../pages/Contact'));
 const Flavour = lazyPage('/flavours', () => import('../pages/Flavour'));
 const Distributors = lazyPage('/distributors', () => import('../pages/Distributors'));
 const NotFound = lazyPage('/404', () => import('../pages/NotFound'));
-const Checkout = lazyPage('/checkout', () => import('../pages/Checkout'));
 const PrivacyPolicy = lazyPage('/privacy-policy', () => import('../pages/PrivacyPolicy'));
 const TermsOfService = lazyPage('/terms-of-service', () => import('../pages/TermsOfService'));
 
@@ -94,7 +93,6 @@ const AnimatedRoutes: React.FC = () => {
                 <Route path="/flavours/:id" element={<AnimatedPage path={location.pathname}><Flavour /></AnimatedPage>} />
                 <Route path="/distributors" element={<AnimatedPage path="/distributors"><Distributors /></AnimatedPage>} />
                 <Route path="*" element={<AnimatedPage><NotFound /></AnimatedPage>} />
-                <Route path="/checkout" element={<AnimatedPage><Checkout /></AnimatedPage>} />
                 <Route path="/privacy-policy" element={<AnimatedPage><PrivacyPolicy /></AnimatedPage>} />
                 <Route path="/terms-of-service" element={<AnimatedPage><TermsOfService /></AnimatedPage>} />
             </Routes>

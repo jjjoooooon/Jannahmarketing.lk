@@ -43,7 +43,7 @@ The site is built with a "Performance-First" philosophy, prioritizing native bro
 
 ```text
 ├── components/          # Reusable UI components (Hero, Story, Products, etc.)
-├── pages/               # Route components (Home, About, Shop, Contact, etc.)
+├── pages/               # Route components (Home, Flavour, Distributors, About, Contact, etc.)
 ├── public/              # Static assets (Favicon, Sitemap, Screenshots)
 ├── App.tsx              # Main application entry and routing
 ├── index.css            # Global design system and GPU animation utilities

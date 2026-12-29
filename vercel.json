@@ -3,6 +3,8 @@
     "trailingSlash": false,
     "redirects": [
         { "source": "/shop", "destination": "/#flavours", "permanent": true },
-        { "source": "/:lang(si|ta)/shop", "destination": "/:lang#flavours", "permanent": true }
+        { "source": "/:lang(si|ta)/shop", "destination": "/:lang#flavours", "permanent": true },
+        { "source": "/checkout", "destination": "/#flavours", "permanent": true },
+        { "source": "/:lang(si|ta)/checkout", "destination": "/:lang#flavours", "permanent": true }
     ]
 }

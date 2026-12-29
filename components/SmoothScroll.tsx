@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
-import { useCart } from '../context/CartContext';
 import { splitPath } from '../lib/lang';
 import { useReducedMotion } from '../lib/motion';
 
@@ -30,7 +29,6 @@ const SmoothScroll = () => {
   const { pathname: address, hash, key } = useLocation();
   const { lang, path: pathname } = splitPath(address);
   const lastLang = useRef(lang);
-  const { isDrawerOpen } = useCart();
   const reduced = useReducedMotion();
 
   useEffect(() => {
@@ -84,8 +82,6 @@ const SmoothScroll = () => {
       window.removeEventListener('keydown', stop);
     };
   }, [pathname, lang, hash, key]);
-
-  useEffect(() => setScrollLocked(isDrawerOpen), [isDrawerOpen]);
 
   return null;
 };

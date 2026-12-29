@@ -15,7 +15,6 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import FlavourPage from './pages/Flavour';
 import Distributors from './pages/Distributors';
-import Checkout from './pages/Checkout';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
 import NotFound from './pages/NotFound';
@@ -28,7 +27,6 @@ const PAGES: Record<string, React.ReactNode> = {
   '/about': <About />,
   '/contact': <Contact />,
   '/distributors': <Distributors />,
-  '/checkout': <Checkout />,
   '/privacy-policy': <PrivacyPolicy />,
   '/terms-of-service': <TermsOfService />,
 };

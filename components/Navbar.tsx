@@ -1,7 +1,5 @@
 import React, { memo, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { ShoppingBag } from 'lucide-react';
-import { useCart } from '../context/CartContext';
 import { setScrollLocked } from './SmoothScroll';
 import { useT } from '../context/LanguageContext';
 import { EMAIL, PHONE, PHONE_LINK } from '../lib/contact';
@@ -22,7 +20,6 @@ const Navbar: React.FC = () => {
   const lastY = useRef(0);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const pathname = splitPath(useLocation().pathname).path;
-  const { totalItems, setIsDrawerOpen } = useCart();
 
   // Step out of the way while reading down, come back on the way up
   useEffect(() => {
@@ -68,10 +65,6 @@ const Navbar: React.FC = () => {
         </nav>
         <div className="nav-actions">
           <LanguageSwitch short />
-          <button type="button" className="nav-round" onClick={() => setIsDrawerOpen(true)} aria-label={nav.cart(totalItems)}>
-            <ShoppingBag size={20} />
-            {totalItems > 0 && <b>{totalItems}</b>}
-          </button>
           <button ref={toggleRef} type="button" className={`nav-round nav-toggle ${open ? 'is-open' : ''}`} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? nav.close : nav.open}>
             <i /><i />
           </button>

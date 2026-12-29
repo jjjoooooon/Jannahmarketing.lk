@@ -20,8 +20,6 @@ export type FlavourId = 'orange' | 'cola' | 'lemon-up' | 'cream-soda' | 'nesta';
 
 export interface Flavour {
   id: FlavourId;
-  /** Shop product id, as saved in carts */
-  sku: string;
   /** Printed name on the label, one entry per line */
   name: string[];
   /** The 750ml bottle, used wherever one bottle stands for the flavour */
@@ -40,12 +38,11 @@ export interface Flavour {
   floater: FloaterKind;
 }
 
-// The scroll journey, picker, shop and dots all size themselves from this list.
+// The scroll journey, picker and dots all size themselves from this list.
 // The words for each flavour live in locales/.
 export const FLAVOURS: Flavour[] = [
   {
     id: 'orange',
-    sku: '1',
     name: ['Orange'],
     bottle: orange,
     small: [orange250, 300],
@@ -60,7 +57,6 @@ export const FLAVOURS: Flavour[] = [
   },
   {
     id: 'cola',
-    sku: '3',
     name: ['Cola'],
     bottle: cola,
     small: [cola250, 293],
@@ -75,7 +71,6 @@ export const FLAVOURS: Flavour[] = [
   },
   {
     id: 'lemon-up',
-    sku: '6',
     name: ['Lemon', 'Up'],
     bottle: lemonup,
     small: [lemonup250, 306],
@@ -90,7 +85,6 @@ export const FLAVOURS: Flavour[] = [
   },
   {
     id: 'cream-soda',
-    sku: '4',
     name: ['Cream', 'Soda'],
     bottle: creamsoda,
     small: [creamsoda250, 301],
@@ -105,7 +99,6 @@ export const FLAVOURS: Flavour[] = [
   },
   {
     id: 'nesta',
-    sku: '5',
     name: ['Nesta'],
     bottle: nesta,
     small: [nesta250, 303],
